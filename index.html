@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DazaCut — Вход в очередь</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #0a0a0c;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: #141418;
+      border: 1px solid #26262c;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+    .banner {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .content {
+      padding: 20px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: #d4d4d8;
+      background: #1f1f26;
+      border: 1px solid #2e2e38;
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.45;
+      color: #a1a1aa;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-primary {
+      background: #ffffff;
+      color: #09090b;
+      margin-bottom: 10px;
+    }
+    .btn-secondary {
+      background: #1f1f26;
+      color: #e4e4e7;
+      border: 1px solid #2e2e38;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 14px;
+    }
+    .hint {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #71717a;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="banner" src="banner.jpg" alt="DazaCut" />
+    <div class="content">
+      <div class="badge">Закрытый канал · приём волнами</div>
+      <h1>DazaCut</h1>
+      <p>
+        Заявки принимаю стопками, а не по одной. Нажми ниже, чтобы зафиксировать место в очереди через Telegram.
+      </p>
+
+      <a class="btn btn-primary" href="https://t.me/dazakata_tt_bot">
+        Подать заявку в Telegram
+      </a>
+
+      <button class="btn btn-secondary" id="copyBtn" type="button">
+        Скопировать ссылку на бота
+      </button>
+
+      <div class="hint">
+        Если TikTok не пускает в Telegram — нажми «⋯» вверху справа и открой страницу в браузере, либо скопируй ссылку выше.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const botUrl = "https://t.me/dazakata_tt_bot";
+    const btn = document.getElementById("copyBtn");
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(botUrl);
+        btn.textContent = "Ссылка скопирована";
+        setTimeout(() => { btn.textContent = "Скопировать ссылку на бота"; }, 2000);
+      } catch {
+        prompt("Скопируй ссылку вручную:", botUrl);
+      }
+    });
+  </script>
+</body>
+</html>
